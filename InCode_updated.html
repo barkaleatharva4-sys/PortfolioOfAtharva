@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Atharv Amar Vadam — Software Developer</title>
+<meta name="description" content="Portfolio & resume of Atharv Amar Vadam, Computer Science Engineering student and aspiring software developer." />
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<!-- Particles.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+
+<!-- Fonts: Space Grotesk (display), Outfit (body), JetBrains Mono (code/labels) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          cyan: { glow: '#22d3ee' },
+          purple: { glow: '#a855f7' },
+          ink: '#080b13',
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'sans-serif'],
+          body: ['"Outfit"', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  :root {
+    --cyan: #22d3ee;
+    --purple: #a855f7;
+    --magenta: #ec4899;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: #080b13;
+    font-family: 'Outfit', sans-serif;
+    color: #e6e9f2;
+    overflow-x: hidden;
+  }
+
+  /* Particles background layer */
+  #particles-js {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background: radial-gradient(ellipse at 20% 0%, rgba(168,85,247,0.14) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 15%, rgba(34,211,238,0.12) 0%, transparent 45%),
+                radial-gradient(ellipse at 50% 100%, rgba(236,72,153,0.08) 0%, transparent 55%),
+                #080b13;
+  }
+
+  main, header, footer { position: relative; z-index: 10; }
+
+  /* Glassmorphism card */
+  .glass {
+    background: rgba(255, 255, 255, 0.035);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-hover {
+    transition: transform 0.35s cubic-bezier(.2,.8,.2,1), border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+  }
+  .glass-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgba(34, 211, 238, 0.35);
+    box-shadow: 0 20px 60px -15px rgba(34, 211, 238, 0.25), 0 0 0 1px rgba(168, 85, 247, 0.08) inset;
+    background: rgba(255, 255, 255, 0.055);
+  }
+
+  .text-gradient {
+    background: linear-gradient(100deg, var(--cyan) 0%, var(--purple) 55%, var(--magenta) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .border-gradient {
+    border-image: linear-gradient(120deg, rgba(34,211,238,.6), rgba(168,85,247,.6)) 1;
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.12em;
+  }
+
+  /* nav link underline */
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -4px;
+    width: 0; height: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+  .nav-link.active { color: #fff; }
+
+  /* buttons */
+  .btn-glow {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .btn-glow:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 35px -8px rgba(34, 211, 238, 0.45);
+  }
+  .btn-glow:active { transform: translateY(0px) scale(0.98); }
+
+  /* skill bar */
+  .skill-bar-fill {
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    transition: width 1.2s cubic-bezier(.2,.8,.2,1);
+  }
+
+  /* chip */
+  .chip {
+    transition: all 0.25s ease;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .chip:hover {
+    border-color: rgba(34,211,238,0.5);
+    box-shadow: 0 0 20px -4px rgba(34,211,238,0.4);
+    transform: translateY(-2px);
+  }
+
+  /* timeline dot pulse */
+  .pulse-dot {
+    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.6);
+    animation: pulse 2.4s infinite;
+  }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.55); }
+    70%  { box-shadow: 0 0 0 12px rgba(34, 211, 238, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); }
+  }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #080b13; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(var(--cyan), var(--purple)); border-radius: 10px; }
+
+  /* focus visibility for accessibility */
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-up.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body class="font-body antialiased">
+
+<!-- Particles background -->
+<div id="particles-js" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-500">
+  <nav class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div id="navInner" class="mt-4 flex items-center justify-between glass rounded-2xl px-5 py-3 transition-all duration-500">
+      <a href="#home" class="font-display font-semibold text-lg tracking-tight text-white">
+        Atherv Vadam<span class="text-gradient"></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm text-slate-300 eyebrow">
+        <a href="#about" class="nav-link hover:text-white transition-colors">ABOUT</a>
+        <a href="#experience" class="nav-link hover:text-white transition-colors">EXPERIENCE</a>
+        <a href="#education" class="nav-link hover:text-white transition-colors">EDUCATION</a>
+        <a href="#projects" class="nav-link hover:text-white transition-colors">PROJECTS</a>
+        <a href="#skills" class="nav-link hover:text-white transition-colors">SKILLS</a>
+        <a href="#contact" class="nav-link hover:text-white transition-colors">CONTACT</a>
+      </div>
+
+      <a href="#contact" class="hidden md:inline-flex btn-glow items-center gap-2 rounded-full bg-gradient-to-r from-cyan-400/90 to-purple-500/90 text-ink font-semibold text-sm px-5 py-2">
+        <i data-lucide="send" class="w-4 h-4"></i> Let's Talk
+      </a>
+
+      <button id="menuBtn" aria-label="Toggle menu" aria-expanded="false" class="md:hidden text-white p-2">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- mobile menu -->
+    <div id="mobileMenu" class="md:hidden hidden mt-2 glass rounded-2xl px-5 py-4 flex flex-col gap-4 text-sm text-slate-200 eyebrow">
+      <a href="#about" class="mobile-link py-1">ABOUT</a>
+      <a href="#experience" class="mobile-link py-1">EXPERIENCE</a>
+      <a href="#education" class="mobile-link py-1">EDUCATION</a>
+      <a href="#projects" class="mobile-link py-1">PROJECTS</a>
+      <a href="#skills" class="mobile-link py-1">SKILLS</a>
+      <a href="#contact" class="mobile-link py-1">CONTACT</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section id="home" class="min-h-screen flex items-center px-5 sm:px-8 pt-32 pb-20">
+    <div class="max-w-6xl mx-auto w-full grid md:grid-cols-5 gap-10 items-center">
+
+      <div class="md:col-span-3 fade-up">
+        <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 mb-6 eyebrow text-xs text-cyan-300">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 pulse-dot"></span>
+          AVAILABLE FOR OPPORTUNITIES
+        </div>
+
+        <p class="eyebrow text-sm text-purple-300 mb-3">$ whoami</p>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-700 leading-[1.08] text-white mb-5">
+          Atharv Amar<br class="hidden sm:block" /> <span class="text-gradient">Vadam</span>
+        </h1>
+
+        <p class="font-mono text-cyan-300/90 text-sm sm:text-base mb-6">
+          Computer Science Engineering Student <span class="text-slate-500">//</span> Aspiring Software Developer
+        </p>
+
+        <p class="text-slate-300 leading-relaxed max-w-xl mb-8">
+          Motivated B.Tech Computer Science Engineering student with a strong foundation in
+          Frontend Development, Object-Oriented Programming, and Database Management.
+          Completed internships in Cloud Computing and Cyber Security with hands-on
+          experience in AWS and Kali Linux. Skilled in web development, CRUD operations,
+          and problem-solving — eager to contribute as a Software Developer while
+          continuously learning emerging technologies.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 mb-8">
+          <a href="#projects" class="btn-glow inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 to-purple-500 text-ink font-semibold px-6 py-3 text-sm">
+            <i data-lucide="folder-code" class="w-4 h-4"></i> View Projects
+          </a>
+          <a href="#contact" class="btn-glow inline-flex items-center gap-2 rounded-full glass text-white font-semibold px-6 py-3 text-sm">
+            <i data-lucide="mail" class="w-4 h-4"></i> Contact Me
+          </a>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <a href="https://github.com/workwithatharva07" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" class="glass-hover glass w-11 h-11 rounded-xl flex items-center justify-center text-slate-200 hover:text-cyan-300">
+            <i data-lucide="github" class="w-5 h-5"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/atharvvadam" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" class="glass-hover glass w-11 h-11 rounded-xl flex items-center justify-center text-slate-200 hover:text-cyan-300">
+            <i data-lucide="linkedin" class="w-5 h-5"></i>
+          </a>
+          <a href="mailto:atharvvadam2126@gmail.com" aria-label="Send email" class="glass-hover glass w-11 h-11 rounded-xl flex items-center justify-center text-slate-200 hover:text-cyan-300">
+            <i data-lucide="mail" class="w-5 h-5"></i>
+          </a>
+          <a href="tel:+918767372126" aria-label="Call phone number" class="glass-hover glass w-11 h-11 rounded-xl flex items-center justify-center text-slate-200 hover:text-cyan-300">
+            <i data-lucide="phone" class="w-5 h-5"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="md:col-span-2 fade-up" style="transition-delay:120ms">
+       <!-- Profile Image Container -->
+<div class="relative overflow-hidden rounded-2xl aspect-square">
+  
+  <!-- Your Profile Photo -->
+  <img 
+    src="atharv-profile.jpeg" 
+    alt="Atharv Amar Vadam"
+    class="w-full h-full object-cover"
+  />
+
+  <!-- Gradient Overlay -->
+  <div class="absolute inset-0 bg-gradient-to-t from-[#080b13]/80 via-transparent to-transparent"></div>
+
+  <!-- Bottom Information -->
+  <div class="absolute bottom-0 left-0 right-0 p-5">
+    <p class="eyebrow text-xs text-cyan-300 mb-1">
+      SOFTWARE DEVELOPER
+    </p>
+
+    <h3 class="font-display text-xl font-semibold text-white">
+      Atharv Amar Vadam
+    </h3>
+
+    <p class="text-sm text-slate-300 mt-1">
+      Computer Science Engineering Student
+    </p>
+  </div>
+
+</div>
+
+<!-- Status -->
+<div class="flex items-center justify-center gap-2 mt-5">
+  <span class="w-2 h-2 rounded-full bg-green-400 pulse-dot"></span>
+  <span class="text-sm text-slate-300">
+    Open to Opportunities
+  </span>
+</div>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT / SUMMARY ============ -->
+  <section id="about" class="px-5 sm:px-8 py-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="fade-up mb-12">
+        <p class="eyebrow text-sm text-purple-300 mb-2">$ cat about.md</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-700 text-white">About Me</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-6">
+        <div class="fade-up glass glass-hover rounded-2xl p-6">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400/20 to-cyan-400/5 flex items-center justify-center mb-4 text-cyan-300">
+            <i data-lucide="code-2" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-600 text-white mb-2">Frontend Development</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Building clean, responsive interfaces with HTML, CSS, JavaScript & Bootstrap.</p>
+        </div>
+
+        <div class="fade-up glass glass-hover rounded-2xl p-6" style="transition-delay:100ms">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-purple-400/20 to-purple-400/5 flex items-center justify-center mb-4 text-purple-300">
+            <i data-lucide="cloud" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-600 text-white mb-2">Cloud & Security</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Hands-on internship experience with AWS Cloud, AWS Lex, Kali Linux, and network security.</p>
+        </div>
+
+        <div class="fade-up glass glass-hover rounded-2xl p-6" style="transition-delay:200ms">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-fuchsia-400/20 to-fuchsia-400/5 flex items-center justify-center mb-4 text-fuchsia-300">
+            <i data-lucide="database" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-display font-600 text-white mb-2">Database Management</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Designing schemas and performing CRUD operations with MySQL for full-stack projects.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience" class="px-5 sm:px-8 py-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="fade-up mb-12">
+        <p class="eyebrow text-sm text-purple-300 mb-2">$ ls internships/</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-700 text-white">Internship Experience</h2>
+      </div>
+
+      <div class="relative pl-8 sm:pl-10">
+        <!-- vertical line -->
+        <div class="absolute left-[7px] sm:left-[9px] top-2 bottom-2 w-px bg-gradient-to-b from-cyan-400/60 via-purple-500/50 to-transparent"></div>
+
+        <div class="relative mb-10 fade-up">
+          <span class="absolute -left-8 sm:-left-10 top-1.5 w-4 h-4 rounded-full bg-cyan-400 pulse-dot"></span>
+          <div class="glass glass-hover rounded-2xl p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="font-display font-600 text-lg text-white">Cyber Security & Ethical Hacking Intern</h3>
+              <span class="eyebrow text-xs text-cyan-300 bg-cyan-400/10 border border-cyan-400/25 rounded-full px-3 py-1">01 JUN 2024 – 31 MAY 2025</span>
+            </div>
+            <p class="text-sm text-purple-300 mb-3">BITS Techno, Kolhapur</p>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">
+              Successfully completed industrial training in Cyber Security and Ethical Hacking
+              using Kali Linux and Network Security.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="chip text-xs text-cyan-200 border border-cyan-400/30 rounded-full px-3 py-1">Kali Linux</span>
+              <span class="chip text-xs text-cyan-200 border border-cyan-400/30 rounded-full px-3 py-1">Network Security</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative fade-up" style="transition-delay:100ms">
+          <span class="absolute -left-8 sm:-left-10 top-1.5 w-4 h-4 rounded-full bg-purple-400 pulse-dot"></span>
+          <div class="glass glass-hover rounded-2xl p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="font-display font-600 text-lg text-white">Cloud Computing Intern</h3>
+              <span class="eyebrow text-xs text-purple-300 bg-purple-400/10 border border-purple-400/25 rounded-full px-3 py-1">13 MAY 2025 – 13 JUL 2025</span>
+            </div>
+            <p class="text-sm text-purple-300 mb-3">Acmegrade, Bengaluru</p>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">
+              Successfully completed a Cloud Computing internship with practical exposure to
+              AWS services (like AWS Lex) and cloud technologies.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="chip text-xs text-purple-200 border border-purple-400/30 rounded-full px-3 py-1">AWS Lex</span>
+              <span class="chip text-xs text-purple-200 border border-purple-400/30 rounded-full px-3 py-1">AWS Cloud</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EDUCATION ============ -->
+  <section id="education" class="px-5 sm:px-8 py-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="fade-up mb-12">
+        <p class="eyebrow text-sm text-purple-300 mb-2">$ cat education.log</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-700 text-white">Education</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="fade-up glass glass-hover rounded-2xl p-6 sm:p-7">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400/20 to-cyan-400/5 flex items-center justify-center text-cyan-300 shrink-0">
+              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            </div>
+            <span class="eyebrow text-xs text-slate-400">2022 – 2025</span>
+          </div>
+          <h3 class="font-display font-600 text-lg text-white mb-1">Diploma in Computer Engineering</h3>
+          <p class="text-sm text-slate-400 mb-4">Dr. D. Y. Patil Polytechnic, Kasba Bawada, Kolhapur</p>
+          <div>
+            <div class="flex justify-between text-xs text-slate-400 mb-1.5">
+              <span>Grade</span><span class="text-cyan-300 font-mono">82.24%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/5 overflow-hidden">
+              <div class="skill-bar-fill h-full rounded-full" style="width:0%" data-fill="82.24"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fade-up glass glass-hover rounded-2xl p-6 sm:p-7" style="transition-delay:100ms">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-purple-400/20 to-purple-400/5 flex items-center justify-center text-purple-300 shrink-0">
+              <i data-lucide="school" class="w-5 h-5"></i>
+            </div>
+            <span class="eyebrow text-xs text-slate-400">2021 – 2022</span>
+          </div>
+          <h3 class="font-display font-600 text-lg text-white mb-1">Secondary School (CBSE – Class X)</h3>
+          <p class="text-sm text-slate-400 mb-4">Sanjeevan Public School, Panhala, Kolhapur, Maharashtra</p>
+          <div>
+            <div class="flex justify-between text-xs text-slate-400 mb-1.5">
+              <span>Grade</span><span class="text-purple-300 font-mono">76.33%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/5 overflow-hidden">
+              <div class="skill-bar-fill h-full rounded-full" style="width:0%" data-fill="76.33"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects" class="px-5 sm:px-8 py-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="fade-up mb-12">
+        <p class="eyebrow text-sm text-purple-300 mb-2">$ ls projects/</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-700 text-white">Academic Projects</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="fade-up glass glass-hover rounded-2xl p-6 sm:p-7 flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400/20 to-purple-400/10 flex items-center justify-center mb-5 text-cyan-300">
+            <i data-lucide="utensils" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display font-600 text-xl text-white mb-2">Smart Hotel Ordering System</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-5 flex-1">
+            Developed a digital hotel ordering system that enables customers to browse the
+            menu, place orders, and make payments through a QR code or tablet interface.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="chip text-xs text-cyan-200 border border-cyan-400/30 rounded-full px-3 py-1">HTML</span>
+            <span class="chip text-xs text-cyan-200 border border-cyan-400/30 rounded-full px-3 py-1">CSS</span>
+            <span class="chip text-xs text-cyan-200 border border-cyan-400/30 rounded-full px-3 py-1">JavaScript</span>
+            <span class="chip text-xs text-cyan-200 border border-cyan-400/30 rounded-full px-3 py-1">PHP</span>
+            <span class="chip text-xs text-cyan-200 border border-cyan-400/30 rounded-full px-3 py-1">MySQL</span>
+          </div>
+        </div>
+
+        <div class="fade-up glass glass-hover rounded-2xl p-6 sm:p-7 flex flex-col" style="transition-delay:100ms">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-400/20 to-fuchsia-400/10 flex items-center justify-center mb-5 text-purple-300">
+            <i data-lucide="bot" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display font-600 text-xl text-white mb-2">Car Order Chatbot</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-5 flex-1">
+            Developed an AI-powered chatbot using AWS Lex to assist customers in selecting
+            and ordering vehicles.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="chip text-xs text-purple-200 border border-purple-400/30 rounded-full px-3 py-1">AWS Lex</span>
+            <span class="chip text-xs text-purple-200 border border-purple-400/30 rounded-full px-3 py-1">AWS Cloud</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills" class="px-5 sm:px-8 py-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="fade-up mb-12">
+        <p class="eyebrow text-sm text-purple-300 mb-2">$ cat skills.yaml</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-700 text-white">Technical Skills</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6 mb-10">
+        <!-- Programming languages with bars -->
+        <div class="fade-up glass glass-hover rounded-2xl p-6 sm:p-7">
+          <h3 class="font-display font-600 text-white mb-5 flex items-center gap-2">
+            <i data-lucide="terminal" class="w-5 h-5 text-cyan-300"></i> Programming Languages
+          </h3>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-xs text-slate-300 mb-1.5"><span>C / C++ (OOPS)</span><span class="font-mono text-cyan-300">85%</span></div>
+              <div class="w-full h-1.5 rounded-full bg-white/5 overflow-hidden"><div class="skill-bar-fill h-full rounded-full" style="width:0%" data-fill="85"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-slate-300 mb-1.5"><span>Java</span><span class="font-mono text-cyan-300">75%</span></div>
+              <div class="w-full h-1.5 rounded-full bg-white/5 overflow-hidden"><div class="skill-bar-fill h-full rounded-full" style="width:0%" data-fill="75"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-slate-300 mb-1.5"><span>Python</span><span class="font-mono text-cyan-300">75%</span></div>
+              <div class="w-full h-1.5 rounded-full bg-white/5 overflow-hidden"><div class="skill-bar-fill h-full rounded-full" style="width:0%" data-fill="75"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-slate-300 mb-1.5"><span>JavaScript</span><span class="font-mono text-cyan-300">80%</span></div>
+              <div class="w-full h-1.5 rounded-full bg-white/5 overflow-hidden"><div class="skill-bar-fill h-full rounded-full" style="width:0%" data-fill="80"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Frontend & DB with bars -->
+        <div class="fade-up glass glass-hover rounded-2xl p-6 sm:p-7" style="transition-delay:100ms">
+          <h3 class="font-display font-600 text-white mb-5 flex items-center gap-2">
+            <i data-lucide="layout-template" class="w-5 h-5 text-purple-300"></i> Frontend & Databases
+          </h3>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-xs text-slate-300 mb-1.5"><span>HTML / CSS</span><span class="font-mono text-purple-300">90%</span></div>
+              <div class="w-full h-1.5 rounded-full bg-white/5 overflow-hidden"><div class="skill-bar-fill h-full rounded-full" style="width:0%" data-fill="90"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-slate-300 mb-1.5"><span>Bootstrap / Responsive Design</span><span class="font-mono text-purple-300">82%</span></div>
+              <div class="w-full h-1.5 rounded-full bg-white/5 overflow-hidden"><div class="skill-bar-fill h-full rounded-full" style="width:0%" data-fill="82"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-slate-300 mb-1.5"><span>MySQL / CRUD Operations</span><span class="font-mono text-purple-300">80%</span></div>
+              <div class="w-full h-1.5 rounded-full bg-white/5 overflow-hidden"><div class="skill-bar-fill h-full rounded-full" style="width:0%" data-fill="80"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-slate-300 mb-1.5"><span>Networking</span><span class="font-mono text-purple-300">70%</span></div>
+              <div class="w-full h-1.5 rounded-full bg-white/5 overflow-hidden"><div class="skill-bar-fill h-full rounded-full" style="width:0%" data-fill="70"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chips: core concepts & cloud/tools -->
+      <div class="grid sm:grid-cols-2 gap-6">
+        <div class="fade-up glass glass-hover rounded-2xl p-6 sm:p-7">
+          <h3 class="font-display font-600 text-white mb-4 flex items-center gap-2">
+            <i data-lucide="brain-circuit" class="w-5 h-5 text-fuchsia-300"></i> Core Concepts
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="chip text-xs text-fuchsia-200 border border-fuchsia-400/30 rounded-full px-3 py-1.5">OOPS</span>
+            <span class="chip text-xs text-fuchsia-200 border border-fuchsia-400/30 rounded-full px-3 py-1.5">Network Security</span>
+            <span class="chip text-xs text-fuchsia-200 border border-fuchsia-400/30 rounded-full px-3 py-1.5">Networking</span>
+            <span class="chip text-xs text-fuchsia-200 border border-fuchsia-400/30 rounded-full px-3 py-1.5">Operating Systems</span>
+          </div>
+        </div>
+
+        <div class="fade-up glass glass-hover rounded-2xl p-6 sm:p-7" style="transition-delay:100ms">
+          <h3 class="font-display font-600 text-white mb-4 flex items-center gap-2">
+            <i data-lucide="cloud-cog" class="w-5 h-5 text-cyan-300"></i> Cloud & Tools
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="chip text-xs text-cyan-200 border border-cyan-400/30 rounded-full px-3 py-1.5">AWS Cloud</span>
+            <span class="chip text-xs text-cyan-200 border border-cyan-400/30 rounded-full px-3 py-1.5">AWS Lex</span>
+            <span class="chip text-xs text-cyan-200 border border-cyan-400/30 rounded-full px-3 py-1.5">Kali Linux</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="px-5 sm:px-8 py-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="fade-up mb-12 text-center">
+        <p class="eyebrow text-sm text-purple-300 mb-2">$ ./connect --with atharv</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-700 text-white mb-3">Let's Build Something Together</h2>
+        <p class="text-slate-400 max-w-xl mx-auto">Open to Software Developer roles and collaborative projects. Reach out through any of the channels below.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <a href="mailto:atharvvadam2126@gmail.com" class="fade-up glass glass-hover rounded-2xl p-6 text-center group">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-gradient-to-br from-cyan-400/20 to-cyan-400/5 flex items-center justify-center mb-4 text-cyan-300 group-hover:scale-110 transition-transform">
+            <i data-lucide="mail" class="w-5 h-5"></i>
+          </div>
+          <p class="text-xs text-slate-400 mb-1 eyebrow">EMAIL</p>
+          <p class="text-sm text-white break-words">atharvvadam2126@gmail.com</p>
+        </a>
+
+        <a href="tel:+918767372126" class="fade-up glass glass-hover rounded-2xl p-6 text-center group" style="transition-delay:80ms">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-gradient-to-br from-purple-400/20 to-purple-400/5 flex items-center justify-center mb-4 text-purple-300 group-hover:scale-110 transition-transform">
+            <i data-lucide="phone" class="w-5 h-5"></i>
+          </div>
+          <p class="text-xs text-slate-400 mb-1 eyebrow">PHONE</p>
+          <p class="text-sm text-white">+91 8767372126</p>
+        </a>
+
+        <a href="https://www.linkedin.com/in/atharvvadam" target="_blank" rel="noopener noreferrer" class="fade-up glass glass-hover rounded-2xl p-6 text-center group" style="transition-delay:160ms">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-gradient-to-br from-fuchsia-400/20 to-fuchsia-400/5 flex items-center justify-center mb-4 text-fuchsia-300 group-hover:scale-110 transition-transform">
+            <i data-lucide="linkedin" class="w-5 h-5"></i>
+          </div>
+          <p class="text-xs text-slate-400 mb-1 eyebrow">LINKEDIN</p>
+          <p class="text-sm text-white">/in/atharvvadam</p>
+        </a>
+
+        <a href="https://github.com/workwithatharva07" target="_blank" rel="noopener noreferrer" class="fade-up glass glass-hover rounded-2xl p-6 text-center group" style="transition-delay:240ms">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-gradient-to-br from-cyan-400/20 to-purple-400/10 flex items-center justify-center mb-4 text-cyan-300 group-hover:scale-110 transition-transform">
+            <i data-lucide="github" class="w-5 h-5"></i>
+          </div>
+          <p class="text-xs text-slate-400 mb-1 eyebrow">GITHUB</p>
+          <p class="text-sm text-white">@workwithatharva07</p>
+        </a>
+      </div>
+
+      <div class="fade-up mt-8 glass rounded-2xl p-5 flex items-center justify-center gap-2 text-sm text-slate-300">
+        <i data-lucide="map-pin" class="w-4 h-4 text-cyan-300"></i>
+        Kolhapur, Maharashtra, India, 416205
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="px-5 sm:px-8 py-8 border-t border-white/5">
+  <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 eyebrow">
+    <p>&copy; <span id="year"></span> Atharv Amar Vadam. All rights reserved.</p>
+    <p class="flex items-center gap-1.5">Built with <i data-lucide="heart" class="w-3.5 h-3.5 text-fuchsia-400"></i> and lots of coffee.</p>
+  </div>
+</footer>
+
+<script>
+  // Init Lucide icons
+  window.addEventListener('load',()=>{lucide.createIcons();});
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => {
+    const isHidden = mobileMenu.classList.contains('hidden');
+    mobileMenu.classList.toggle('hidden');
+    menuBtn.setAttribute('aria-expanded', String(isHidden));
+    menuBtn.innerHTML = isHidden
+      ? '<i data-lucide="x" class="w-6 h-6"></i>'
+      : '<i data-lucide="menu" class="w-6 h-6"></i>';
+    lucide.createIcons();
+  });
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.innerHTML = '<i data-lucide="menu" class="w-6 h-6"></i>';
+      lucide.createIcons();
+    });
+  });
+
+  // Sticky nav shrink on scroll
+  const navInner = document.getElementById('navInner');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 30) {
+      navInner.classList.add('py-2');
+      navInner.classList.remove('py-3');
+    } else {
+      navInner.classList.remove('py-2');
+      navInner.classList.add('py-3');
+    }
+  });
+
+  // Scroll-spy active nav link
+  const sections = document.querySelectorAll('main section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const id = entry.target.getAttribute('id');
+      const link = document.querySelector(`.nav-link[href="#${id}"]`);
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+  sections.forEach(s => spyObserver.observe(s));
+
+  // Fade-up on scroll reveal
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => revealObserver.observe(el));
+
+  // Animate skill / grade bars when visible
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const bar = entry.target;
+        const fill = bar.getAttribute('data-fill');
+        bar.style.width = fill + '%';
+        barObserver.unobserve(bar);
+      }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.skill-bar-fill').forEach(el => barObserver.observe(el));
+
+  // Particles.js configuration
+  if (window.particlesJS) {
+    particlesJS('particles-js', {
+      particles: {
+        number: { value: 70, density: { enable: true, value_area: 900 } },
+        color: { value: ['#22d3ee', '#a855f7', '#ec4899'] },
+        shape: { type: 'circle' },
+        opacity: { value: 0.45, random: true, anim: { enable: true, speed: 0.6, opacity_min: 0.1, sync: false } },
+        size: { value: 2.6, random: true },
+        line_linked: {
+          enable: true,
+          distance: 140,
+          color: '#38bdf8',
+          opacity: 0.18,
+          width: 1
+        },
+        move: {
+          enable: true,
+          speed: 1.1,
+          direction: 'none',
+          random: true,
+          straight: false,
+          out_mode: 'out',
+          bounce: false
+        }
+      },
+      interactivity: {
+        detect_on: 'window',
+        events: {
+          onhover: { enable: true, mode: 'grab' },
+          onclick: { enable: true, mode: 'push' },
+          resize: true
+        },
+        modes: {
+          grab: { distance: 150, line_linked: { opacity: 0.4 } },
+          push: { particles_nb: 3 }
+        }
+      },
+      retina_detect: true
+    });
+  }
+</script>
+
+</body>
+</html>
